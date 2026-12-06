@@ -1,12 +1,13 @@
-lazy from typing import Any, Callable, Iterable, overload
+lazy from collections.abc import Callable, Iterable
+lazy from typing import Any, overload
 
-lazy from .enumerable import Enumerable
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
+
 lazy from ._sentinels import DROP, FilterMapDrop
-
 lazy from .base_enumerable import BaseEnumerable
+lazy from .enumerable import Enumerable
 
-
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
 mutants_xǁSelectEnumerableǁselect__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁSelectEnumerableǁmap__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁSelectEnumerableǁselect_indexed__mutmut: MutantDict = {}  # type: ignore
@@ -23,82 +24,82 @@ mutants_xǁSelectEnumerableǁtee__mutmut: MutantDict = {}  # type: ignore
 
 class SelectEnumerable[T](BaseEnumerable[T]):
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁselect__mutmut)
-    def select[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def select[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return Enumerable(map(callback, self))
-    def xǁSelectEnumerableǁselect__mutmut_orig[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect__mutmut_orig[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return Enumerable(map(callback, self))
-    def xǁSelectEnumerableǁselect__mutmut_1[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect__mutmut_1[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return Enumerable(None)
-    def xǁSelectEnumerableǁselect__mutmut_2[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect__mutmut_2[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return Enumerable(map(None, self))
-    def xǁSelectEnumerableǁselect__mutmut_3[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect__mutmut_3[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return Enumerable(map(callback, None))
-    def xǁSelectEnumerableǁselect__mutmut_4[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect__mutmut_4[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return Enumerable(map(self))
-    def xǁSelectEnumerableǁselect__mutmut_5[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect__mutmut_5[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return Enumerable(map(callback, ))
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁmap__mutmut)
-    def map[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def map[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return self.select(callback)
 
-    def xǁSelectEnumerableǁmap__mutmut_orig[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁmap__mutmut_orig[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return self.select(callback)
 
-    def xǁSelectEnumerableǁmap__mutmut_1[V](self, callback: Callable[[T], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁmap__mutmut_1[V](self, callback: Callable[[T], V]) -> Enumerable[V]:
         return self.select(None)
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁselect_indexed__mutmut)
-    def select_indexed[V](self, callback: Callable[[T, int], V]) -> "Enumerable[V]":
+    def select_indexed[V](self, callback: Callable[[T, int], V]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for index, item in enumerate(self):
                 yield callback(item, index)
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁselect_indexed__mutmut_orig[V](self, callback: Callable[[T, int], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect_indexed__mutmut_orig[V](self, callback: Callable[[T, int], V]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for index, item in enumerate(self):
                 yield callback(item, index)
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁselect_indexed__mutmut_1[V](self, callback: Callable[[T, int], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect_indexed__mutmut_1[V](self, callback: Callable[[T, int], V]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for index, item in enumerate(None):
                 yield callback(item, index)
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁselect_indexed__mutmut_2[V](self, callback: Callable[[T, int], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect_indexed__mutmut_2[V](self, callback: Callable[[T, int], V]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for index, item in enumerate(self):
                 yield callback(None, index)
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁselect_indexed__mutmut_3[V](self, callback: Callable[[T, int], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect_indexed__mutmut_3[V](self, callback: Callable[[T, int], V]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for index, item in enumerate(self):
                 yield callback(item, None)
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁselect_indexed__mutmut_4[V](self, callback: Callable[[T, int], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect_indexed__mutmut_4[V](self, callback: Callable[[T, int], V]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for index, item in enumerate(self):
                 yield callback(index)
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁselect_indexed__mutmut_5[V](self, callback: Callable[[T, int], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect_indexed__mutmut_5[V](self, callback: Callable[[T, int], V]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for index, item in enumerate(self):
                 yield callback(item, )
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁselect_indexed__mutmut_6[V](self, callback: Callable[[T, int], V]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁselect_indexed__mutmut_6[V](self, callback: Callable[[T, int], V]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for index, item in enumerate(self):
                 yield callback(item, index)
@@ -108,21 +109,21 @@ class SelectEnumerable[T](BaseEnumerable[T]):
     @overload
     def select_many[V](
         self, collection_selector: Callable[[T], Iterable[V]]
-    ) -> "Enumerable[V]": ...
+    ) -> Enumerable[V]: ...
 
     @overload
     def select_many[V, U](
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U],
-    ) -> "Enumerable[U]": ...
+    ) -> Enumerable[U]: ...
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁselect_many__mutmut)
     def select_many[V, U](
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -138,7 +139,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -154,7 +155,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(None):
@@ -170,7 +171,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -186,7 +187,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -202,7 +203,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -218,7 +219,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -234,7 +235,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -250,7 +251,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -266,7 +267,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -282,7 +283,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         self,
         collection_selector: Callable[[T], Iterable[V]],
         result_selector: Callable[[T, V], U] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterable[Any]:
             for item in self:
                 for selected in collection_selector(item):
@@ -295,28 +296,28 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁflat_map__mutmut)
-    def flat_map[V](self, callback: Callable[[T], Iterable[V]]) -> "Enumerable[V]":
+    def flat_map[V](self, callback: Callable[[T], Iterable[V]]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for result_bundle in self.map(callback):
                 yield from result_bundle
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁflat_map__mutmut_orig[V](self, callback: Callable[[T], Iterable[V]]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁflat_map__mutmut_orig[V](self, callback: Callable[[T], Iterable[V]]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for result_bundle in self.map(callback):
                 yield from result_bundle
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁflat_map__mutmut_1[V](self, callback: Callable[[T], Iterable[V]]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁflat_map__mutmut_1[V](self, callback: Callable[[T], Iterable[V]]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for result_bundle in self.map(None):
                 yield from result_bundle
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁflat_map__mutmut_2[V](self, callback: Callable[[T], Iterable[V]]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁflat_map__mutmut_2[V](self, callback: Callable[[T], Iterable[V]]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for result_bundle in self.map(callback):
                 yield from result_bundle
@@ -326,7 +327,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁfilter_map__mutmut)
     def filter_map[V](
         self, callback: Callable[[T], V | FilterMapDrop]
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for item in self:
                 result = callback(item)
@@ -337,7 +338,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
 
     def xǁSelectEnumerableǁfilter_map__mutmut_orig[V](
         self, callback: Callable[[T], V | FilterMapDrop]
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for item in self:
                 result = callback(item)
@@ -348,7 +349,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
 
     def xǁSelectEnumerableǁfilter_map__mutmut_1[V](
         self, callback: Callable[[T], V | FilterMapDrop]
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for item in self:
                 result = None
@@ -359,7 +360,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
 
     def xǁSelectEnumerableǁfilter_map__mutmut_2[V](
         self, callback: Callable[[T], V | FilterMapDrop]
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for item in self:
                 result = callback(None)
@@ -370,7 +371,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
 
     def xǁSelectEnumerableǁfilter_map__mutmut_3[V](
         self, callback: Callable[[T], V | FilterMapDrop]
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for item in self:
                 result = callback(item)
@@ -381,7 +382,7 @@ class SelectEnumerable[T](BaseEnumerable[T]):
 
     def xǁSelectEnumerableǁfilter_map__mutmut_4[V](
         self, callback: Callable[[T], V | FilterMapDrop]
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for item in self:
                 result = callback(item)
@@ -391,21 +392,21 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁflatten__mutmut)
-    def flatten[V](self: Iterable[Iterable[V]]) -> "Enumerable[V]":
+    def flatten[V](self: Iterable[Iterable[V]]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for items in self:
                 yield from items
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁflatten__mutmut_orig[V](self: Iterable[Iterable[V]]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁflatten__mutmut_orig[V](self: Iterable[Iterable[V]]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for items in self:
                 yield from items
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁflatten__mutmut_1[V](self: Iterable[Iterable[V]]) -> "Enumerable[V]":
+    def xǁSelectEnumerableǁflatten__mutmut_1[V](self: Iterable[Iterable[V]]) -> Enumerable[V]:
         def inner() -> Iterable[V]:
             for items in self:
                 yield from items
@@ -413,21 +414,21 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁconcat__mutmut)
-    def concat(self, other: Iterable[T]) -> "Enumerable[T]":
+    def concat(self, other: Iterable[T]) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield from self
             yield from other
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁconcat__mutmut_orig(self, other: Iterable[T]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁconcat__mutmut_orig(self, other: Iterable[T]) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield from self
             yield from other
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁconcat__mutmut_1(self, other: Iterable[T]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁconcat__mutmut_1(self, other: Iterable[T]) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield from self
             yield from other
@@ -435,31 +436,31 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁchain__mutmut)
-    def chain(self, other: Iterable[T]) -> "Enumerable[T]":
+    def chain(self, other: Iterable[T]) -> Enumerable[T]:
         return self.concat(other)
 
-    def xǁSelectEnumerableǁchain__mutmut_orig(self, other: Iterable[T]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁchain__mutmut_orig(self, other: Iterable[T]) -> Enumerable[T]:
         return self.concat(other)
 
-    def xǁSelectEnumerableǁchain__mutmut_1(self, other: Iterable[T]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁchain__mutmut_1(self, other: Iterable[T]) -> Enumerable[T]:
         return self.concat(None)
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁappend__mutmut)
-    def append(self, item: T) -> "Enumerable[T]":
+    def append(self, item: T) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield from self
             yield item
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁappend__mutmut_orig(self, item: T) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁappend__mutmut_orig(self, item: T) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield from self
             yield item
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁappend__mutmut_1(self, item: T) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁappend__mutmut_1(self, item: T) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield from self
             yield item
@@ -467,21 +468,21 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁprepend__mutmut)
-    def prepend(self, item: T) -> "Enumerable[T]":
+    def prepend(self, item: T) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield item
             yield from self
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁprepend__mutmut_orig(self, item: T) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁprepend__mutmut_orig(self, item: T) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield item
             yield from self
 
         return Enumerable(inner())
 
-    def xǁSelectEnumerableǁprepend__mutmut_1(self, item: T) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁprepend__mutmut_1(self, item: T) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             yield item
             yield from self
@@ -489,28 +490,28 @@ class SelectEnumerable[T](BaseEnumerable[T]):
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁSelectEnumerableǁtee__mutmut)
-    def tee(self, callback: Callable[[T], Any]) -> "Enumerable[T]":
+    def tee(self, callback: Callable[[T], Any]) -> Enumerable[T]:
         return self.select(lambda x: (callback(x), x)).select(lambda x: x[1])
 
-    def xǁSelectEnumerableǁtee__mutmut_orig(self, callback: Callable[[T], Any]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁtee__mutmut_orig(self, callback: Callable[[T], Any]) -> Enumerable[T]:
         return self.select(lambda x: (callback(x), x)).select(lambda x: x[1])
 
-    def xǁSelectEnumerableǁtee__mutmut_1(self, callback: Callable[[T], Any]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁtee__mutmut_1(self, callback: Callable[[T], Any]) -> Enumerable[T]:
         return self.select(lambda x: (callback(x), x)).select(None)
 
-    def xǁSelectEnumerableǁtee__mutmut_2(self, callback: Callable[[T], Any]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁtee__mutmut_2(self, callback: Callable[[T], Any]) -> Enumerable[T]:
         return self.select(None).select(lambda x: x[1])
 
-    def xǁSelectEnumerableǁtee__mutmut_3(self, callback: Callable[[T], Any]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁtee__mutmut_3(self, callback: Callable[[T], Any]) -> Enumerable[T]:
         return self.select(lambda x: None).select(lambda x: x[1])
 
-    def xǁSelectEnumerableǁtee__mutmut_4(self, callback: Callable[[T], Any]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁtee__mutmut_4(self, callback: Callable[[T], Any]) -> Enumerable[T]:
         return self.select(lambda x: (callback(None), x)).select(lambda x: x[1])
 
-    def xǁSelectEnumerableǁtee__mutmut_5(self, callback: Callable[[T], Any]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁtee__mutmut_5(self, callback: Callable[[T], Any]) -> Enumerable[T]:
         return self.select(lambda x: (callback(x), x)).select(lambda x: None)
 
-    def xǁSelectEnumerableǁtee__mutmut_6(self, callback: Callable[[T], Any]) -> "Enumerable[T]":
+    def xǁSelectEnumerableǁtee__mutmut_6(self, callback: Callable[[T], Any]) -> Enumerable[T]:
         return self.select(lambda x: (callback(x), x)).select(lambda x: x[2])
 
 mutants_xǁSelectEnumerableǁselect__mutmut['_mutmut_orig'] = SelectEnumerable.xǁSelectEnumerableǁselect__mutmut_orig # type: ignore # mutmut generated

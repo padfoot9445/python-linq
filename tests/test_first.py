@@ -1,6 +1,8 @@
-from python_linq import *
-import pytest
 import itertools
+
+import pytest
+
+from python_linq import *
 
 
 class TestFirst:

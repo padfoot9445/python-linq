@@ -1,5 +1,6 @@
-from python_linq import *
 import itertools
+
+from python_linq import *
 
 
 class TestSkip:

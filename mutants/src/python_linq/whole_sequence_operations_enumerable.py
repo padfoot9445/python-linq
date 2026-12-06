@@ -1,11 +1,13 @@
 import itertools
-from typing import Callable, Iterable, cast, overload
+from collections.abc import Callable, Iterable
+from typing import cast, overload
 
-lazy from .select_enumerable import SelectEnumerable
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
+
 lazy from .enumerable import Enumerable
+lazy from .select_enumerable import SelectEnumerable
 
-
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
 mutants_xǁWholeSequenceOperationsEnumerableǁzip__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁWholeSequenceOperationsEnumerableǁall__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁWholeSequenceOperationsEnumerableǁany__mutmut: MutantDict = {}  # type: ignore
@@ -18,43 +20,43 @@ class WholeSequenceOperationsEnumerable[T](SelectEnumerable[T]):
     @_mutmut_mutated(mutants_xǁWholeSequenceOperationsEnumerableǁzip__mutmut)
     def zip[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(self, other, strict=strict))
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_orig[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(self, other, strict=strict))
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_1[TOther](
         self, other: Iterable[TOther], strict: bool = True
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(self, other, strict=strict))
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_2[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(None)
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_3[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(None, other, strict=strict))
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_4[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(self, None, strict=strict))
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_5[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(self, other, strict=None))
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_6[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(other, strict=strict))
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_7[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(self, strict=strict))
     def xǁWholeSequenceOperationsEnumerableǁzip__mutmut_8[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(self, other, ))
 
     @_mutmut_mutated(mutants_xǁWholeSequenceOperationsEnumerableǁall__mutmut)

@@ -1,8 +1,9 @@
-lazy import itertools
 from collections.abc import Iterable, Iterator, Sized
+lazy import itertools
 
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
 
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
 mutants_xǁ_Cursorǁ__init____mutmut: MutantDict = {}  # type: ignore
 mutants_xǁ_Cursorǁ__next____mutmut: MutantDict = {}  # type: ignore
 mutants_xǁ_Cursorǁfork__mutmut: MutantDict = {}  # type: ignore
@@ -17,7 +18,7 @@ class _Cursor[T](Iterator[T]):
     def xǁ_Cursorǁ__init____mutmut_1(self, iterator: Iterator[T]) -> None:
         self._iterator = None
 
-    def __iter__(self) -> "_Cursor[T]":
+    def __iter__(self) -> _Cursor[T]:
         return self
 
     @_mutmut_mutated(mutants_xǁ_Cursorǁ__next____mutmut)

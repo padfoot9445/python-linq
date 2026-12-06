@@ -1,4 +1,5 @@
 import pytest
+from rustshed import Some
 
 from python_linq import (
     DROP,
@@ -7,7 +8,6 @@ from python_linq import (
     Enumerable,
     identity,
 )
-from rustshed import Some
 
 
 def test_none_is_a_valid_item_for_terminal_operations():

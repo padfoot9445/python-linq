@@ -1,15 +1,16 @@
+from collections.abc import Callable, Iterator
 from operator import add
-from typing import Any, Callable, cast, overload
-from collections.abc import Iterator
+from typing import Any, cast, overload
 
-
-lazy from .take_enumerable import TakeEnumerable
 lazy from .enumerable import Enumerable
+lazy from .take_enumerable import TakeEnumerable
 
 sentinel = object()
 
 
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
+
 mutants_xǁAggregateEnumerableǁaggregate__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁAggregateEnumerableǁfold__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁAggregateEnumerableǁreduce__mutmut: MutantDict = {}  # type: ignore
@@ -358,41 +359,41 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
         return self.fold(lambda x, y: aggregator(x, aggregator(sep, )))
 
     @overload
-    def scan[V](self, aggregator: Callable[[V, T], V], seed: V) -> "Enumerable[V]": ...
+    def scan[V](self, aggregator: Callable[[V, T], V], seed: V) -> Enumerable[V]: ...
     @overload
-    def scan(self, aggregator: Callable[[T, T], T]) -> "Enumerable[T]": ...
+    def scan(self, aggregator: Callable[[T, T], T]) -> Enumerable[T]: ...
     @overload
-    def scan(self, aggregator: Callable[[T, T], T], seed: T) -> "Enumerable[T]": ...
+    def scan(self, aggregator: Callable[[T, T], T], seed: T) -> Enumerable[T]: ...
     @_mutmut_mutated(mutants_xǁAggregateEnumerableǁscan__mutmut)
     def scan[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         return self._scan(aggregator, seed)
     def xǁAggregateEnumerableǁscan__mutmut_orig[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         return self._scan(aggregator, seed)
     def xǁAggregateEnumerableǁscan__mutmut_1[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         return self._scan(None, seed)
     def xǁAggregateEnumerableǁscan__mutmut_2[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         return self._scan(aggregator, None)
     def xǁAggregateEnumerableǁscan__mutmut_3[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         return self._scan(seed)
     def xǁAggregateEnumerableǁscan__mutmut_4[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         return self._scan(aggregator, )
 
     @_mutmut_mutated(mutants_xǁAggregateEnumerableǁ_scan__mutmut)
     def _scan[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -409,7 +410,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_orig[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -426,7 +427,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_1[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = None
             if seed is sentinel:
@@ -443,7 +444,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_2[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is not sentinel:
@@ -460,7 +461,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_3[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -477,7 +478,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_4[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -494,7 +495,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_5[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -511,7 +512,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_6[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -528,7 +529,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_7[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -545,7 +546,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_8[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -562,7 +563,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_9[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -579,7 +580,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_10[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -596,7 +597,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_11[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -613,7 +614,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_12[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -630,7 +631,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_13[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -647,7 +648,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_14[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -664,7 +665,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_15[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -681,7 +682,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_16[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -698,7 +699,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_17[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -715,7 +716,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_18[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -732,7 +733,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_19[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -749,7 +750,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_20[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:
@@ -766,7 +767,7 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
 
     def xǁAggregateEnumerableǁ_scan__mutmut_21[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:

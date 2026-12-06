@@ -1,11 +1,10 @@
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from enum import Enum, auto
-from collections.abc import Callable, Iterable
 from typing import Any, cast
 
-lazy from .enumerable import Enumerable
-
 lazy from .base_enumerable import BaseEnumerable
+lazy from .enumerable import Enumerable
 
 _NO_VALUE = sentinel("_NO_VALUE")
 
@@ -30,27 +29,27 @@ class ControlFlow[T]:
     state: ControlFlowEnum
     nested_state: ControlFlowNestedState = ControlFlowNestedState.NoNestedState
 
-    def __getitem__(self, _: type[T]) -> type["ControlFlow[Any]"]:
+    def __getitem__(self, _: type[T]) -> type[ControlFlow[Any]]:
         return ControlFlow
 
     @classmethod
-    def ok(cls, return_value: T) -> "ControlFlow[T]":
+    def ok(cls, return_value: T) -> ControlFlow[T]:
         return cls(val=return_value, state=ControlFlowEnum.Ok)
 
     @classmethod
-    def skip(cls) -> "ControlFlow[Any]":
+    def skip(cls) -> ControlFlow[Any]:
         return cls(val=_NO_VALUE, state=ControlFlowEnum.Skip)
 
     @classmethod
-    def stop(cls) -> "ControlFlow[Any]":
+    def stop(cls) -> ControlFlow[Any]:
         return cls(val=_NO_VALUE, state=ControlFlowEnum.Stop)
 
     @classmethod
-    def stop_ok(cls, return_value: T) -> "ControlFlow[T]":
+    def stop_ok(cls, return_value: T) -> ControlFlow[T]:
         return cls(val=return_value, state=ControlFlowEnum.StopOk)
 
     @classmethod
-    def yield_control_ok(cls, return_value: T) -> "ControlFlow[T]":
+    def yield_control_ok(cls, return_value: T) -> ControlFlow[T]:
         return cls(
             val=return_value,
             state=ControlFlowEnum.YieldControl,
@@ -58,7 +57,7 @@ class ControlFlow[T]:
         )
 
     @classmethod
-    def yield_control_skip(cls, _: T) -> "ControlFlow[T]":
+    def yield_control_skip(cls, _: T) -> ControlFlow[T]:
         return cls(
             val=_NO_VALUE,
             state=ControlFlowEnum.YieldControl,
@@ -67,7 +66,7 @@ class ControlFlow[T]:
 
 
 class ControlFlowEnumerable[T](BaseEnumerable[T]):
-    def control_flow(self, func: Callable[[T], ControlFlow[T]]) -> "Enumerable[T]":
+    def control_flow(self, func: Callable[[T], ControlFlow[T]]) -> Enumerable[T]:
         def inner() -> Iterable[T]:
             for i in self:
                 val = func(i)

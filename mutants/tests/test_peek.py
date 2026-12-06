@@ -1,7 +1,9 @@
-from rustshed import Null, Some
-from python_linq import *
-import pytest
 import itertools
+
+import pytest
+from rustshed import Null, Some
+
+from python_linq import *
 
 
 class TestPeek:
@@ -46,7 +48,7 @@ class TestPeek:
         assert enumerable.first() == 0
 
     def test_peek_while_returns_matching_prefix(self):
-        enumerable = Enumerable((i for i in range(10)))
+        enumerable = Enumerable(i for i in range(10))
         assert enumerable.peek() == 0
         assert enumerable.peek_n(4).to_list() == [0, 1, 2, 3]
         assert enumerable.peek_while(lambda x: x < 8).to_list() == list(range(8))

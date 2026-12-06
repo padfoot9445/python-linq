@@ -1,12 +1,12 @@
-lazy import itertools
 from collections.abc import Iterable, Iterator, Sized
+lazy import itertools
 
 
 class _Cursor[T](Iterator[T]):
     def __init__(self, iterator: Iterator[T]) -> None:
         self._iterator = iterator
 
-    def __iter__(self) -> "_Cursor[T]":
+    def __iter__(self) -> _Cursor[T]:
         return self
 
     def __next__(self) -> T:

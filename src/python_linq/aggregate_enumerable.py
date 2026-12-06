@@ -1,10 +1,9 @@
+from collections.abc import Callable, Iterator
 from operator import add
-from typing import Any, Callable, cast, overload
-from collections.abc import Iterator
+from typing import Any, cast, overload
 
-
-lazy from .take_enumerable import TakeEnumerable
 lazy from .enumerable import Enumerable
+lazy from .take_enumerable import TakeEnumerable
 
 sentinel = object()
 
@@ -58,19 +57,19 @@ class AggregateEnumerable[T](TakeEnumerable[T]):
         return self.fold(lambda x, y: aggregator(x, aggregator(sep, y)))
 
     @overload
-    def scan[V](self, aggregator: Callable[[V, T], V], seed: V) -> "Enumerable[V]": ...
+    def scan[V](self, aggregator: Callable[[V, T], V], seed: V) -> Enumerable[V]: ...
     @overload
-    def scan(self, aggregator: Callable[[T, T], T]) -> "Enumerable[T]": ...
+    def scan(self, aggregator: Callable[[T, T], T]) -> Enumerable[T]: ...
     @overload
-    def scan(self, aggregator: Callable[[T, T], T], seed: T) -> "Enumerable[T]": ...
+    def scan(self, aggregator: Callable[[T, T], T], seed: T) -> Enumerable[T]: ...
     def scan[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         return self._scan(aggregator, seed)
 
     def _scan[V](
         self, aggregator: Callable[[V, T], V], seed: V | object = sentinel
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             acc = seed
             if seed is sentinel:

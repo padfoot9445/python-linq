@@ -1,7 +1,8 @@
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
+
 lazy from .base_enumerable import BaseEnumerable
 
-
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
 mutants_xǁCollectEnumerableǁto_list__mutmut: MutantDict = {}  # type: ignore
 
 

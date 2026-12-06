@@ -1,12 +1,12 @@
 from collections.abc import Callable
 
-lazy from .copy_enumerable import CopyEnumerable
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
 
-lazy from .enumerable import Enumerable
 lazy from ._sentinels import MISSING
+lazy from .copy_enumerable import CopyEnumerable
+lazy from .enumerable import Enumerable
 
-
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
 mutants_xǁCountEnumerableǁcount__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁCountEnumerableǁenumerate__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁCountEnumerableǁis_empty__mutmut: MutantDict = {}  # type: ignore
@@ -48,16 +48,16 @@ class CountEnumerable[T](CopyEnumerable[T]):
         return sum(1 for item in self if predicate(None))
 
     @_mutmut_mutated(mutants_xǁCountEnumerableǁenumerate__mutmut)
-    def enumerate(self) -> "Enumerable[tuple[int, T]]":
+    def enumerate(self) -> Enumerable[tuple[int, T]]:
         return Enumerable(enumerate(self))
 
-    def xǁCountEnumerableǁenumerate__mutmut_orig(self) -> "Enumerable[tuple[int, T]]":
+    def xǁCountEnumerableǁenumerate__mutmut_orig(self) -> Enumerable[tuple[int, T]]:
         return Enumerable(enumerate(self))
 
-    def xǁCountEnumerableǁenumerate__mutmut_1(self) -> "Enumerable[tuple[int, T]]":
+    def xǁCountEnumerableǁenumerate__mutmut_1(self) -> Enumerable[tuple[int, T]]:
         return Enumerable(None)
 
-    def xǁCountEnumerableǁenumerate__mutmut_2(self) -> "Enumerable[tuple[int, T]]":
+    def xǁCountEnumerableǁenumerate__mutmut_2(self) -> Enumerable[tuple[int, T]]:
         return Enumerable(enumerate(None))
 
     @_mutmut_mutated(mutants_xǁCountEnumerableǁis_empty__mutmut)

@@ -1,14 +1,16 @@
-lazy from typing import Callable, overload
 from collections.abc import Iterator
-
-lazy from .enumerable import Enumerable
+lazy from collections.abc import Callable
+lazy from typing import overload
 
 lazy from .base_enumerable import BaseEnumerable
+lazy from .enumerable import Enumerable
 
 type FilterPredicate[T] = Callable[[T], bool]
 
 
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
+
 mutants_xǁFilterEnumerableǁwhere__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁFilterEnumerableǁfilter__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁFilterEnumerableǁdistinct__mutmut: MutantDict = {}  # type: ignore
@@ -17,33 +19,33 @@ mutants_xǁFilterEnumerableǁcontains__mutmut: MutantDict = {}  # type: ignore
 
 class FilterEnumerable[T](BaseEnumerable[T]):
     @_mutmut_mutated(mutants_xǁFilterEnumerableǁwhere__mutmut)
-    def where(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def where(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return Enumerable(filter(callback, self.value))
-    def xǁFilterEnumerableǁwhere__mutmut_orig(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁwhere__mutmut_orig(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return Enumerable(filter(callback, self.value))
-    def xǁFilterEnumerableǁwhere__mutmut_1(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁwhere__mutmut_1(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return Enumerable(None)
-    def xǁFilterEnumerableǁwhere__mutmut_2(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁwhere__mutmut_2(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return Enumerable(filter(None, self.value))
-    def xǁFilterEnumerableǁwhere__mutmut_3(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁwhere__mutmut_3(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return Enumerable(filter(callback, None))
-    def xǁFilterEnumerableǁwhere__mutmut_4(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁwhere__mutmut_4(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return Enumerable(filter(self.value))
-    def xǁFilterEnumerableǁwhere__mutmut_5(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁwhere__mutmut_5(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return Enumerable(filter(callback, ))
 
     @_mutmut_mutated(mutants_xǁFilterEnumerableǁfilter__mutmut)
-    def filter(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def filter(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return self.where(callback)
 
-    def xǁFilterEnumerableǁfilter__mutmut_orig(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁfilter__mutmut_orig(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return self.where(callback)
 
-    def xǁFilterEnumerableǁfilter__mutmut_1(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁfilter__mutmut_1(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return self.where(None)
 
     @_mutmut_mutated(mutants_xǁFilterEnumerableǁdistinct__mutmut)
-    def distinct[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def distinct[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -54,7 +56,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_orig[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_orig[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -65,7 +67,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_1[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_1[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = None
             for item in self:
@@ -76,7 +78,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_2[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_2[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -87,7 +89,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_3[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_3[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -98,7 +100,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_4[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_4[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -109,7 +111,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_5[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_5[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -120,7 +122,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_6[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_6[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -131,7 +133,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_7[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_7[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -142,7 +144,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_8[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_8[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -153,7 +155,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_9[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_9[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -164,7 +166,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_10[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_10[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:
@@ -175,7 +177,7 @@ class FilterEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def xǁFilterEnumerableǁdistinct__mutmut_11[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def xǁFilterEnumerableǁdistinct__mutmut_11[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:

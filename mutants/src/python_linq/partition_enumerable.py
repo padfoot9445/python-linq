@@ -1,14 +1,15 @@
 from collections.abc import Iterable, Iterator
 from typing import cast
 
-lazy from .take_enumerable import TakeEnumerable
-
 lazy from .enumerable import Enumerable
+lazy from .take_enumerable import TakeEnumerable
 
 sentinel = object()
 
 
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
+
 mutants_xǁPartitionEnumerableǁsplit__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁPartitionEnumerableǁsplit_multiple__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁPartitionEnumerableǁ_split_no_separator__mutmut: MutantDict = {}  # type: ignore
@@ -18,7 +19,7 @@ mutants_xǁPartitionEnumerableǁ_split__mutmut: MutantDict = {}  # type: ignore
 class PartitionEnumerable[T](TakeEnumerable[T]):
 
     @_mutmut_mutated(mutants_xǁPartitionEnumerableǁsplit__mutmut)
-    def split(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def split(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
         else:
@@ -26,7 +27,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
                 [cast(T, sep)]
             )  # safety: a random object instance should not be passed into sep unless object is a permissible value for T to take
 
-    def xǁPartitionEnumerableǁsplit__mutmut_orig(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁsplit__mutmut_orig(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
         else:
@@ -34,7 +35,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
                 [cast(T, sep)]
             )  # safety: a random object instance should not be passed into sep unless object is a permissible value for T to take
 
-    def xǁPartitionEnumerableǁsplit__mutmut_1(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁsplit__mutmut_1(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is not sentinel:
             return self._split_no_separator()
         else:
@@ -42,7 +43,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
                 [cast(T, sep)]
             )  # safety: a random object instance should not be passed into sep unless object is a permissible value for T to take
 
-    def xǁPartitionEnumerableǁsplit__mutmut_2(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁsplit__mutmut_2(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
         else:
@@ -50,7 +51,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
                 None
             )  # safety: a random object instance should not be passed into sep unless object is a permissible value for T to take
 
-    def xǁPartitionEnumerableǁsplit__mutmut_3(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁsplit__mutmut_3(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
         else:
@@ -58,7 +59,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
                 [cast(None, sep)]
             )  # safety: a random object instance should not be passed into sep unless object is a permissible value for T to take
 
-    def xǁPartitionEnumerableǁsplit__mutmut_4(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁsplit__mutmut_4(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
         else:
@@ -66,7 +67,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
                 [cast(T, None)]
             )  # safety: a random object instance should not be passed into sep unless object is a permissible value for T to take
 
-    def xǁPartitionEnumerableǁsplit__mutmut_5(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁsplit__mutmut_5(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
         else:
@@ -74,7 +75,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
                 [cast(sep)]
             )  # safety: a random object instance should not be passed into sep unless object is a permissible value for T to take
 
-    def xǁPartitionEnumerableǁsplit__mutmut_6(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁsplit__mutmut_6(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
         else:
@@ -85,7 +86,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
     @_mutmut_mutated(mutants_xǁPartitionEnumerableǁsplit_multiple__mutmut)
     def split_multiple(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -100,7 +101,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_orig(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -115,7 +116,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_1(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is not sentinel:
             return self._split_no_separator()
 
@@ -130,7 +131,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_2(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -145,7 +146,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_3(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -160,7 +161,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_4(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -175,7 +176,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_5(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -190,7 +191,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_6(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -205,7 +206,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_7(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -220,7 +221,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_8(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -235,7 +236,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_9(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -250,7 +251,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def xǁPartitionEnumerableǁsplit_multiple__mutmut_10(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -264,19 +265,19 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁPartitionEnumerableǁ_split_no_separator__mutmut)
-    def _split_no_separator(self) -> "Enumerable[Enumerable[T]]":
+    def _split_no_separator(self) -> Enumerable[Enumerable[T]]:
         return self.map(lambda x: Enumerable([x]))
 
-    def xǁPartitionEnumerableǁ_split_no_separator__mutmut_orig(self) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁ_split_no_separator__mutmut_orig(self) -> Enumerable[Enumerable[T]]:
         return self.map(lambda x: Enumerable([x]))
 
-    def xǁPartitionEnumerableǁ_split_no_separator__mutmut_1(self) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁ_split_no_separator__mutmut_1(self) -> Enumerable[Enumerable[T]]:
         return self.map(None)
 
-    def xǁPartitionEnumerableǁ_split_no_separator__mutmut_2(self) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁ_split_no_separator__mutmut_2(self) -> Enumerable[Enumerable[T]]:
         return self.map(lambda x: None)
 
-    def xǁPartitionEnumerableǁ_split_no_separator__mutmut_3(self) -> "Enumerable[Enumerable[T]]":
+    def xǁPartitionEnumerableǁ_split_no_separator__mutmut_3(self) -> Enumerable[Enumerable[T]]:
         return self.map(lambda x: Enumerable(None))
 
     @_mutmut_mutated(mutants_xǁPartitionEnumerableǁ_split__mutmut)

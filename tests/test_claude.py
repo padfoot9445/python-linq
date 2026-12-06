@@ -340,7 +340,7 @@ class TestSlicing:
         assert e.to_list() == [1, 2]
 
     def test_take_while_variants_on_remaining_cursor(self):
-        lt3 = lambda n: n < 3  # noqa: E731
+        lt3 = lambda n: n < 3
         e = E([1, 2, 3, 4])
         assert e.take_while(lt3).to_list() == [1, 2]
         assert e.to_list() == [4]
@@ -738,7 +738,7 @@ class TestAggregation:
         assert E([1, 2, 3]).aggregate(0, lambda a, b: a + b, lambda r: r * 2) == 12
 
     def test_scan(self):
-        add = lambda a, b: a + b  # noqa: E731
+        add = lambda a, b: a + b
         assert E([1, 2, 3]).scan(add, seed=0).to_list() == [0, 1, 3, 6]
         assert E([1, 2, 3]).scan(add).to_list() == [1, 3, 6]
         assert E([]).scan(add, seed=0).to_list() == [0]

@@ -1,32 +1,25 @@
-lazy from enum import StrEnum
-import itertools
 import builtins
-lazy from typing import Any, Callable, cast
+import itertools
+from collections import deque
 from collections.abc import Iterable, Iterator
 from statistics import fmean
 from typing import overload
+lazy from collections.abc import Callable
+lazy from enum import StrEnum
+lazy from typing import Any, cast
 
 from rustshed import Null, Option, Some
 
+lazy from ._sentinels import MISSING
 lazy from .collect_enumerable import CollectEnumerable
-
-
-lazy from .whole_sequence_operations_enumerable import WholeSequenceOperationsEnumerable
-
+lazy from .control_flow import ControlFlow, ControlFlowEnumerable
 lazy from .copy_enumerable import CopyEnumerable
-
-lazy from .control_flow import ControlFlowEnumerable, ControlFlow
-
-lazy from .type_enumerable import TypeEnumerable
-
-
-lazy from .filter_enumerable import FilterEnumerable, FilterPredicate
-
 lazy from .count_enumerable import CountEnumerable
 lazy from .enumerable import Enumerable
-lazy from ._sentinels import MISSING
+lazy from .filter_enumerable import FilterEnumerable, FilterPredicate
 lazy from .parity_enumerable import IteratorParityEnumerable
-from collections import deque
+lazy from .type_enumerable import TypeEnumerable
+lazy from .whole_sequence_operations_enumerable import WholeSequenceOperationsEnumerable
 
 
 class TakeEnumerable[T](
@@ -109,12 +102,12 @@ class TakeEnumerable[T](
             return last
 
     @overload
-    def exact(self, n: int) -> "Enumerable[T]": ...
+    def exact(self, n: int) -> Enumerable[T]: ...
 
     @overload
-    def exact[U](self, n: int, default: U) -> "Enumerable[T | U]": ...
+    def exact[U](self, n: int, default: U) -> Enumerable[T | U]: ...
 
-    def exact(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def exact(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -155,7 +148,7 @@ class TakeEnumerable[T](
     def find(self, predicate: FilterPredicate[T], default: object = MISSING) -> object:
         return self.first(predicate, default=default)
 
-    def take_last(self, n: int = 1) -> "Enumerable[T]":
+    def take_last(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -166,7 +159,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def chunk(self, size: int) -> "Enumerable[list[T]]":
+    def chunk(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -185,7 +178,7 @@ class TakeEnumerable[T](
     @overload
     def group_by[K](
         self, key_selector: Callable[[T], K]
-    ) -> "Enumerable[tuple[K, list[T]]]": ...
+    ) -> Enumerable[tuple[K, list[T]]]: ...
 
     @overload
     def group_by[K](
@@ -193,7 +186,7 @@ class TakeEnumerable[T](
         key_selector: Callable[[T], K],
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[K, list[T]]]": ...
+    ) -> Enumerable[tuple[K, list[T]]]: ...
 
     @overload
     def group_by[K, R](
@@ -202,7 +195,7 @@ class TakeEnumerable[T](
         *,
         result_selector: Callable[[K, list[T]], R],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[R]": ...
+    ) -> Enumerable[R]: ...
 
     @overload
     def group_by[K, V](
@@ -211,7 +204,7 @@ class TakeEnumerable[T](
         element_selector: Callable[[T], V],
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[K, list[V]]]": ...
+    ) -> Enumerable[tuple[K, list[V]]]: ...
 
     @overload
     def group_by[K, V, R](
@@ -221,7 +214,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R],
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[R]": ...
+    ) -> Enumerable[R]: ...
 
     def group_by[K, V, R](
         self,
@@ -230,7 +223,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -264,7 +257,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -273,18 +266,18 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     @overload
-    def default_if_empty(self) -> "Enumerable[T | None]": ...
+    def default_if_empty(self) -> Enumerable[T | None]: ...
 
     @overload
-    def default_if_empty[U](self, default: U) -> "Enumerable[T | U]": ...
+    def default_if_empty[U](self, default: U) -> Enumerable[T | U]: ...
 
-    def default_if_empty(self, default: object = MISSING) -> "Enumerable[Any]":
+    def default_if_empty(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -327,14 +320,14 @@ class TakeEnumerable[T](
 
     def islice(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, stop, step)
         return Enumerable(slice)
 
-    def skip(self, n: int = 1) -> "Enumerable[T]":
+    def skip(self, n: int = 1) -> Enumerable[T]:
         return self.islice(n, None)
 
-    def skip_while(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def skip_while(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow.skip()
@@ -345,42 +338,42 @@ class TakeEnumerable[T](
 
     def skip_while_indexed(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], indexed[0]))
             .map(lambda indexed: indexed[1])
         )
 
-    def take(self, n: int = 1) -> "Enumerable[T]":
+    def take(self, n: int = 1) -> Enumerable[T]:
         assert isinstance(n, int)
         return self.islice(None, n)
 
-    def take_while_lossy(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def take_while_lossy(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: ControlFlow[T].ok(x) if predicate(x) else ControlFlow.stop()
         )
 
-    def take_while(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def take_while(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.take_while_lossy(predicate)
 
     def take_while_indexed(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], indexed[0]))
             .map(lambda indexed: indexed[1])
         )
 
-    def take_while_inclusive(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def take_while_inclusive(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow[T].ok(x) if predicate(x) else ControlFlow[T].stop_ok(x)
             )
         )
 
-    def take_while_lossless(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def take_while_lossless(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -392,7 +385,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def peek_while(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def peek_while(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.shallow_copy().take_while_lossy(predicate)
 
     def peek(self) -> T:
@@ -405,7 +398,7 @@ class TakeEnumerable[T](
         else:
             return Null
 
-    def peek_n(self, n: int) -> "Enumerable[T]":
+    def peek_n(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -413,10 +406,10 @@ class TakeEnumerable[T](
             .map(lambda x: x[1])
         )
 
-    def skip_last(self, n: int = 1) -> "Enumerable[T]":
+    def skip_last(self, n: int = 1) -> Enumerable[T]:
         return self.reverse().skip(n).reverse()
 
-    def reverse(self) -> "Enumerable[T]":
+    def reverse(self) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             yield from reversed(self.to_list())
 
@@ -440,7 +433,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def not_enough_items(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -449,7 +442,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def too_many_items(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",

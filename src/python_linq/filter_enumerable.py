@@ -1,21 +1,21 @@
-lazy from typing import Callable, overload
 from collections.abc import Iterator
-
-lazy from .enumerable import Enumerable
+lazy from collections.abc import Callable
+lazy from typing import overload
 
 lazy from .base_enumerable import BaseEnumerable
+lazy from .enumerable import Enumerable
 
 type FilterPredicate[T] = Callable[[T], bool]
 
 
 class FilterEnumerable[T](BaseEnumerable[T]):
-    def where(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def where(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return Enumerable(filter(callback, self.value))
 
-    def filter(self, callback: FilterPredicate[T]) -> "Enumerable[T]":
+    def filter(self, callback: FilterPredicate[T]) -> Enumerable[T]:
         return self.where(callback)
 
-    def distinct[K](self, key: Callable[[T], K] | None = None) -> "Enumerable[T]":
+    def distinct[K](self, key: Callable[[T], K] | None = None) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[object] = []
             for item in self:

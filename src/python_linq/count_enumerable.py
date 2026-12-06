@@ -1,9 +1,8 @@
 from collections.abc import Callable
 
-lazy from .copy_enumerable import CopyEnumerable
-
-lazy from .enumerable import Enumerable
 lazy from ._sentinels import MISSING
+lazy from .copy_enumerable import CopyEnumerable
+lazy from .enumerable import Enumerable
 
 
 class CountEnumerable[T](CopyEnumerable[T]):
@@ -12,7 +11,7 @@ class CountEnumerable[T](CopyEnumerable[T]):
             return sum(1 for _ in self)
         return sum(1 for item in self if predicate(item))
 
-    def enumerate(self) -> "Enumerable[tuple[int, T]]":
+    def enumerate(self) -> Enumerable[tuple[int, T]]:
         return Enumerable(enumerate(self))
 
     def is_empty(self) -> bool:

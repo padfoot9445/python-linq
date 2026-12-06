@@ -1,16 +1,15 @@
 from collections.abc import Iterable, Iterator
 from typing import cast
 
-lazy from .take_enumerable import TakeEnumerable
-
 lazy from .enumerable import Enumerable
+lazy from .take_enumerable import TakeEnumerable
 
 sentinel = object()
 
 
 class PartitionEnumerable[T](TakeEnumerable[T]):
 
-    def split(self, sep: T | object = sentinel) -> "Enumerable[Enumerable[T]]":
+    def split(self, sep: T | object = sentinel) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
         else:
@@ -20,7 +19,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
     def split_multiple(
         self, sep: Iterable[T] | object = sentinel
-    ) -> "Enumerable[Enumerable[T]]":
+    ) -> Enumerable[Enumerable[T]]:
         if sep is sentinel:
             return self._split_no_separator()
 
@@ -33,7 +32,7 @@ class PartitionEnumerable[T](TakeEnumerable[T]):
 
         return Enumerable(inner())
 
-    def _split_no_separator(self) -> "Enumerable[Enumerable[T]]":
+    def _split_no_separator(self) -> Enumerable[Enumerable[T]]:
         return self.map(lambda x: Enumerable([x]))
 
     def _split(self, sep: Iterable[T]) -> Enumerable[Enumerable[T]]:

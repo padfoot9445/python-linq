@@ -1,34 +1,27 @@
-lazy from enum import StrEnum
-import itertools
 import builtins
-lazy from typing import Any, Callable, cast
+import itertools
 from collections.abc import Iterable, Iterator
 from statistics import fmean
 from typing import overload
+lazy from collections.abc import Callable
+lazy from enum import StrEnum
+lazy from typing import Any, cast
 
+from mutmut.mutation.trampoline import MutantDict
+from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated
 from rustshed import Null, Option, Some
 
+lazy from ._sentinels import MISSING
 lazy from .collect_enumerable import CollectEnumerable
-
-
-lazy from .whole_sequence_operations_enumerable import WholeSequenceOperationsEnumerable
-
+lazy from .control_flow import ControlFlow, ControlFlowEnumerable
 lazy from .copy_enumerable import CopyEnumerable
-
-lazy from .control_flow import ControlFlowEnumerable, ControlFlow
-
-lazy from .type_enumerable import TypeEnumerable
-
-
-lazy from .filter_enumerable import FilterEnumerable, FilterPredicate
-
 lazy from .count_enumerable import CountEnumerable
 lazy from .enumerable import Enumerable
-lazy from ._sentinels import MISSING
+lazy from .filter_enumerable import FilterEnumerable, FilterPredicate
 lazy from .parity_enumerable import IteratorParityEnumerable
+lazy from .type_enumerable import TypeEnumerable
+lazy from .whole_sequence_operations_enumerable import WholeSequenceOperationsEnumerable
 
-
-from mutmut.mutation.trampoline import wrap_in_trampoline as _mutmut_mutated, MutantDict
 mutants_xǁTakeEnumerableǁfirst__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁTakeEnumerableǁsingle__mutmut: MutantDict = {}  # type: ignore
 mutants_xǁTakeEnumerableǁlast__mutmut: MutantDict = {}  # type: ignore
@@ -694,13 +687,13 @@ class TakeEnumerable[T](
             return last
 
     @overload
-    def exact(self, n: int) -> "Enumerable[T]": ...
+    def exact(self, n: int) -> Enumerable[T]: ...
 
     @overload
-    def exact[U](self, n: int, default: U) -> "Enumerable[T | U]": ...
+    def exact[U](self, n: int, default: U) -> Enumerable[T | U]: ...
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁexact__mutmut)
-    def exact(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def exact(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -716,7 +709,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_orig(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_orig(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -732,7 +725,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_1(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_1(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n <= 0:
             raise ValueError("n must be non-negative")
 
@@ -748,7 +741,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_2(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_2(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 1:
             raise ValueError("n must be non-negative")
 
@@ -764,7 +757,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_3(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_3(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError(None)
 
@@ -780,7 +773,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_4(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_4(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("XXn must be non-negativeXX")
 
@@ -796,7 +789,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_5(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_5(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("N MUST BE NON-NEGATIVE")
 
@@ -812,7 +805,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_6(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_6(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -828,7 +821,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_7(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_7(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -844,7 +837,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_8(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_8(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -860,7 +853,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_9(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_9(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -876,7 +869,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_10(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_10(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -892,7 +885,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_11(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_11(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -908,7 +901,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_12(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_12(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -924,7 +917,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_13(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_13(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -940,7 +933,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_14(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_14(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -956,7 +949,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_15(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_15(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -972,7 +965,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_16(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_16(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -988,7 +981,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_17(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_17(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1004,7 +997,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_18(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_18(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1020,7 +1013,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_19(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_19(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1036,7 +1029,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_20(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_20(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1052,7 +1045,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_21(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_21(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1068,7 +1061,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_22(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_22(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1084,7 +1077,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_23(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_23(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1100,7 +1093,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_24(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_24(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1116,7 +1109,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_25(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_25(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1132,7 +1125,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_26(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_26(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1148,7 +1141,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_27(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_27(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1164,7 +1157,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_28(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_28(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1180,7 +1173,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_29(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_29(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1196,7 +1189,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_30(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_30(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1212,7 +1205,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁexact__mutmut_31(self, n: int, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁexact__mutmut_31(self, n: int, default: object = MISSING) -> Enumerable[Any]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1451,7 +1444,7 @@ class TakeEnumerable[T](
         return self.first(predicate, )
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁtake_last__mutmut)
-    def take_last(self, n: int = 1) -> "Enumerable[T]":
+    def take_last(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1463,7 +1456,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_orig(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_orig(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1475,7 +1468,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_1(self, n: int = 2) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_1(self, n: int = 2) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1487,7 +1480,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_2(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_2(self, n: int = 1) -> Enumerable[T]:
         if n <= 0:
             raise ValueError("n must be non-negative")
 
@@ -1499,7 +1492,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_3(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_3(self, n: int = 1) -> Enumerable[T]:
         if n < 1:
             raise ValueError("n must be non-negative")
 
@@ -1511,7 +1504,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_4(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_4(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError(None)
 
@@ -1523,7 +1516,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_5(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_5(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("XXn must be non-negativeXX")
 
@@ -1535,7 +1528,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_6(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_6(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("N MUST BE NON-NEGATIVE")
 
@@ -1547,7 +1540,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_7(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_7(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1559,7 +1552,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_8(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_8(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1571,7 +1564,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_9(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_9(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1583,7 +1576,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_10(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_10(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1595,7 +1588,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_last__mutmut_11(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_last__mutmut_11(self, n: int = 1) -> Enumerable[T]:
         if n < 0:
             raise ValueError("n must be non-negative")
 
@@ -1608,7 +1601,7 @@ class TakeEnumerable[T](
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁchunk__mutmut)
-    def chunk(self, size: int) -> "Enumerable[list[T]]":
+    def chunk(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -1624,7 +1617,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_orig(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_orig(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -1640,7 +1633,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_1(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_1(self, size: int) -> Enumerable[list[T]]:
         if size < 0:
             raise ValueError("size must be greater than zero")
 
@@ -1656,7 +1649,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_2(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_2(self, size: int) -> Enumerable[list[T]]:
         if size <= 1:
             raise ValueError("size must be greater than zero")
 
@@ -1672,7 +1665,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_3(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_3(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError(None)
 
@@ -1688,7 +1681,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_4(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_4(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("XXsize must be greater than zeroXX")
 
@@ -1704,7 +1697,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_5(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_5(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("SIZE MUST BE GREATER THAN ZERO")
 
@@ -1720,7 +1713,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_6(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_6(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -1736,7 +1729,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_7(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_7(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -1752,7 +1745,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_8(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_8(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -1768,7 +1761,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_9(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_9(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -1784,7 +1777,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁchunk__mutmut_10(self, size: int) -> "Enumerable[list[T]]":
+    def xǁTakeEnumerableǁchunk__mutmut_10(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -1803,7 +1796,7 @@ class TakeEnumerable[T](
     @overload
     def group_by[K](
         self, key_selector: Callable[[T], K]
-    ) -> "Enumerable[tuple[K, list[T]]]": ...
+    ) -> Enumerable[tuple[K, list[T]]]: ...
 
     @overload
     def group_by[K](
@@ -1811,7 +1804,7 @@ class TakeEnumerable[T](
         key_selector: Callable[[T], K],
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[K, list[T]]]": ...
+    ) -> Enumerable[tuple[K, list[T]]]: ...
 
     @overload
     def group_by[K, R](
@@ -1820,7 +1813,7 @@ class TakeEnumerable[T](
         *,
         result_selector: Callable[[K, list[T]], R],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[R]": ...
+    ) -> Enumerable[R]: ...
 
     @overload
     def group_by[K, V](
@@ -1829,7 +1822,7 @@ class TakeEnumerable[T](
         element_selector: Callable[[T], V],
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[K, list[V]]]": ...
+    ) -> Enumerable[tuple[K, list[V]]]: ...
 
     @overload
     def group_by[K, V, R](
@@ -1839,7 +1832,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R],
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[R]": ...
+    ) -> Enumerable[R]: ...
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁgroup_by__mutmut)
     def group_by[K, V, R](
@@ -1849,7 +1842,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -1885,7 +1878,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -1921,7 +1914,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = None
             for item in self:
@@ -1957,7 +1950,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -1993,7 +1986,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2029,7 +2022,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2061,7 +2054,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2097,7 +2090,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2133,7 +2126,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2169,7 +2162,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2205,7 +2198,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2241,7 +2234,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2277,7 +2270,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2313,7 +2306,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2349,7 +2342,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2381,7 +2374,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2417,7 +2410,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2453,7 +2446,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2489,7 +2482,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2525,7 +2518,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2561,7 +2554,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2597,7 +2590,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2633,7 +2626,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2669,7 +2662,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2705,7 +2698,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2724,8 +2717,7 @@ class TakeEnumerable[T](
                     if same:
                         elements.append(element)
                         return
-                else:
-                    groups.append((key, [element]))
+                groups.append((key, [element]))
             for key, elements in groups:
                 if result_selector is None:
                     yield key, elements
@@ -2741,7 +2733,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2777,7 +2769,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2813,7 +2805,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2849,7 +2841,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2885,7 +2877,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2921,7 +2913,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2957,7 +2949,7 @@ class TakeEnumerable[T](
         result_selector: Callable[[K, list[V]], R] | None = None,
         *,
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[Any]":
+    ) -> Enumerable[Any]:
         def inner() -> Iterator[Any]:
             groups: list[tuple[K, list[V]]] = []
             for item in self:
@@ -2992,7 +2984,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3001,9 +2993,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_orig(
@@ -3011,7 +3003,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3020,9 +3012,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_1(
@@ -3030,7 +3022,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = True,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3039,9 +3031,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_2(
@@ -3049,7 +3041,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is not None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3058,9 +3050,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_3(
@@ -3068,7 +3060,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = None
@@ -3077,9 +3069,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_4(
@@ -3087,7 +3079,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(None, reverse=reverse)
@@ -3096,9 +3088,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_5(
@@ -3106,7 +3098,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=None)
@@ -3115,9 +3107,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_6(
@@ -3125,7 +3117,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(reverse=reverse)
@@ -3134,9 +3126,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_7(
@@ -3144,7 +3136,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), )
@@ -3153,9 +3145,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_8(
@@ -3163,7 +3155,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(None, self), reverse=reverse)
@@ -3172,9 +3164,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_9(
@@ -3182,7 +3174,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], None), reverse=reverse)
@@ -3191,9 +3183,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_10(
@@ -3201,7 +3193,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(self), reverse=reverse)
@@ -3210,9 +3202,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_11(
@@ -3220,7 +3212,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], ), reverse=reverse)
@@ -3229,9 +3221,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_12(
@@ -3239,7 +3231,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3248,9 +3240,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_13(
@@ -3258,7 +3250,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3267,9 +3259,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_14(
@@ -3277,7 +3269,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3286,9 +3278,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_15(
@@ -3296,7 +3288,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3305,9 +3297,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_16(
@@ -3315,7 +3307,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3324,9 +3316,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(None, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_17(
@@ -3334,7 +3326,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3343,9 +3335,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=None, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_18(
@@ -3353,7 +3345,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3362,9 +3354,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=None)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_19(
@@ -3372,7 +3364,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3381,9 +3373,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_20(
@@ -3391,7 +3383,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3400,9 +3392,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_21(
@@ -3410,7 +3402,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3419,9 +3411,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, )
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_22(
@@ -3429,7 +3421,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3438,9 +3430,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = None
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_23(
@@ -3448,7 +3440,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3457,9 +3449,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(None)
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_24(
@@ -3467,7 +3459,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3476,9 +3468,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(None, "_ordered_source", self)
+        None._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_25(
@@ -3486,7 +3478,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3497,7 +3489,7 @@ class TakeEnumerable[T](
         result = Enumerable(inner())
         setattr(result, None, self)
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_26(
@@ -3505,7 +3497,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3514,9 +3506,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", None)
+        result._ordered_source = None
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_27(
@@ -3524,7 +3516,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3535,7 +3527,7 @@ class TakeEnumerable[T](
         result = Enumerable(inner())
         setattr("_ordered_source", self)
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_28(
@@ -3543,7 +3535,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3554,7 +3546,7 @@ class TakeEnumerable[T](
         result = Enumerable(inner())
         setattr(result, self)
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_29(
@@ -3562,7 +3554,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3573,7 +3565,7 @@ class TakeEnumerable[T](
         result = Enumerable(inner())
         setattr(result, "_ordered_source", )
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_30(
@@ -3581,7 +3573,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3590,9 +3582,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "XX_ordered_sourceXX", self)
+        result.XX_ordered_sourceXX = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_31(
@@ -3600,7 +3592,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3609,9 +3601,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ORDERED_SOURCE", self)
+        result._ORDERED_SOURCE = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_32(
@@ -3619,7 +3611,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3628,9 +3620,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = None
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_33(
@@ -3638,7 +3630,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3647,9 +3639,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if (key is not None) and False else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_34(
@@ -3657,7 +3649,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3666,9 +3658,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if (key is not None) or True else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_35(
@@ -3676,7 +3668,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3685,9 +3677,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is None else lambda item: item
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_36(
@@ -3695,7 +3687,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3704,9 +3696,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: None
-        setattr(result, "_ordering_keys", ((ordered_key, reverse),))
+        result._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_37(
@@ -3714,7 +3706,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3723,9 +3715,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(None, "_ordering_keys", ((ordered_key, reverse),))
+        None._ordering_keys = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_38(
@@ -3733,7 +3725,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3742,7 +3734,7 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
         setattr(result, None, ((ordered_key, reverse),))
         return result
@@ -3752,7 +3744,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3761,9 +3753,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ordering_keys", None)
+        result._ordering_keys = None
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_40(
@@ -3771,7 +3763,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3780,7 +3772,7 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
         setattr("_ordering_keys", ((ordered_key, reverse),))
         return result
@@ -3790,7 +3782,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3799,7 +3791,7 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
         setattr(result, ((ordered_key, reverse),))
         return result
@@ -3809,7 +3801,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3818,7 +3810,7 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
         setattr(result, "_ordering_keys", )
         return result
@@ -3828,7 +3820,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3837,9 +3829,9 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "XX_ordering_keysXX", ((ordered_key, reverse),))
+        result.XX_ordering_keysXX = (ordered_key, reverse),
         return result
 
     def xǁTakeEnumerableǁorder_by__mutmut_44(
@@ -3847,7 +3839,7 @@ class TakeEnumerable[T](
         key: Callable[[T], Any] | None = None,
         *,
         reverse: bool = False,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             if key is None:
                 ordered = builtins.sorted(cast(Iterable[Any], self), reverse=reverse)
@@ -3856,19 +3848,19 @@ class TakeEnumerable[T](
                 yield from builtins.sorted(self, key=key, reverse=reverse)
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", self)
+        result._ordered_source = self
         ordered_key: Callable[[T], Any] = key if key is not None else lambda item: item
-        setattr(result, "_ORDERING_KEYS", ((ordered_key, reverse),))
+        result._ORDERING_KEYS = (ordered_key, reverse),
         return result
 
     @overload
-    def default_if_empty(self) -> "Enumerable[T | None]": ...
+    def default_if_empty(self) -> Enumerable[T | None]: ...
 
     @overload
-    def default_if_empty[U](self, default: U) -> "Enumerable[T | U]": ...
+    def default_if_empty[U](self, default: U) -> Enumerable[T | U]: ...
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁdefault_if_empty__mutmut)
-    def default_if_empty(self, default: object = MISSING) -> "Enumerable[Any]":
+    def default_if_empty(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -3879,7 +3871,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_orig(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_orig(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -3890,7 +3882,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_1(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_1(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = None
             for item in self:
@@ -3901,7 +3893,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_2(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_2(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = True
             for item in self:
@@ -3912,7 +3904,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_3(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_3(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -3923,7 +3915,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_4(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_4(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -3934,7 +3926,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_5(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_5(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -3945,7 +3937,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_6(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_6(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -3956,7 +3948,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_7(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_7(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -3967,7 +3959,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_8(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_8(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -3978,7 +3970,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁdefault_if_empty__mutmut_9(self, default: object = MISSING) -> "Enumerable[Any]":
+    def xǁTakeEnumerableǁdefault_if_empty__mutmut_9(self, default: object = MISSING) -> Enumerable[Any]:
         def inner() -> Iterator[object]:
             found = False
             for item in self:
@@ -4272,103 +4264,103 @@ class TakeEnumerable[T](
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁislice__mutmut)
     def islice(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, stop, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_orig(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, stop, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_1(
         self, start: int | None, stop: int | None, step: int | None = 2
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, stop, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_2(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = None
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_3(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(None, start, stop, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_4(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, None, stop, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_5(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, None, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_6(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, stop, None)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_7(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(start, stop, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_8(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, stop, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_9(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, step)
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_10(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, stop, )
         return Enumerable(slice)
 
     def xǁTakeEnumerableǁislice__mutmut_11(
         self, start: int | None, stop: int | None, step: int | None = 1
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         slice = itertools.islice(self, start, stop, step)
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁskip__mutmut)
-    def skip(self, n: int = 1) -> "Enumerable[T]":
+    def skip(self, n: int = 1) -> Enumerable[T]:
         return self.islice(n, None)
 
-    def xǁTakeEnumerableǁskip__mutmut_orig(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip__mutmut_orig(self, n: int = 1) -> Enumerable[T]:
         return self.islice(n, None)
 
-    def xǁTakeEnumerableǁskip__mutmut_1(self, n: int = 2) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip__mutmut_1(self, n: int = 2) -> Enumerable[T]:
         return self.islice(n, None)
 
-    def xǁTakeEnumerableǁskip__mutmut_2(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip__mutmut_2(self, n: int = 1) -> Enumerable[T]:
         return self.islice(None, None)
 
-    def xǁTakeEnumerableǁskip__mutmut_3(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip__mutmut_3(self, n: int = 1) -> Enumerable[T]:
         return self.islice(None)
 
-    def xǁTakeEnumerableǁskip__mutmut_4(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip__mutmut_4(self, n: int = 1) -> Enumerable[T]:
         return self.islice(n, )
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁskip_while__mutmut)
-    def skip_while(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def skip_while(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow.skip()
@@ -4377,7 +4369,7 @@ class TakeEnumerable[T](
             )
         )
 
-    def xǁTakeEnumerableǁskip_while__mutmut_orig(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_while__mutmut_orig(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow.skip()
@@ -4386,17 +4378,17 @@ class TakeEnumerable[T](
             )
         )
 
-    def xǁTakeEnumerableǁskip_while__mutmut_1(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_while__mutmut_1(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             None
         )
 
-    def xǁTakeEnumerableǁskip_while__mutmut_2(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_while__mutmut_2(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: None
         )
 
-    def xǁTakeEnumerableǁskip_while__mutmut_3(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_while__mutmut_3(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow.skip()
@@ -4405,7 +4397,7 @@ class TakeEnumerable[T](
             )
         )
 
-    def xǁTakeEnumerableǁskip_while__mutmut_4(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_while__mutmut_4(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow.skip()
@@ -4414,7 +4406,7 @@ class TakeEnumerable[T](
             )
         )
 
-    def xǁTakeEnumerableǁskip_while__mutmut_5(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_while__mutmut_5(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow.skip()
@@ -4423,7 +4415,7 @@ class TakeEnumerable[T](
             )
         )
 
-    def xǁTakeEnumerableǁskip_while__mutmut_6(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_while__mutmut_6(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow.skip()
@@ -4435,7 +4427,7 @@ class TakeEnumerable[T](
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁskip_while_indexed__mutmut)
     def skip_while_indexed(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4444,7 +4436,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_orig(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4453,7 +4445,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_1(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4462,7 +4454,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_2(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(None)
@@ -4471,7 +4463,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_3(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: None)
@@ -4480,7 +4472,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_4(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(None, indexed[0]))
@@ -4489,7 +4481,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_5(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], None))
@@ -4498,7 +4490,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_6(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[0]))
@@ -4507,7 +4499,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_7(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], ))
@@ -4516,7 +4508,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_8(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[2], indexed[0]))
@@ -4525,7 +4517,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_9(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], indexed[1]))
@@ -4534,7 +4526,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_10(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4543,7 +4535,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁskip_while_indexed__mutmut_11(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .skip_while(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4551,85 +4543,85 @@ class TakeEnumerable[T](
         )
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁtake__mutmut)
-    def take(self, n: int = 1) -> "Enumerable[T]":
+    def take(self, n: int = 1) -> Enumerable[T]:
         assert isinstance(n, int)
         return self.islice(None, n)
 
-    def xǁTakeEnumerableǁtake__mutmut_orig(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake__mutmut_orig(self, n: int = 1) -> Enumerable[T]:
         assert isinstance(n, int)
         return self.islice(None, n)
 
-    def xǁTakeEnumerableǁtake__mutmut_1(self, n: int = 2) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake__mutmut_1(self, n: int = 2) -> Enumerable[T]:
         assert isinstance(n, int)
         return self.islice(None, n)
 
-    def xǁTakeEnumerableǁtake__mutmut_2(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake__mutmut_2(self, n: int = 1) -> Enumerable[T]:
         assert isinstance(n, int)
         return self.islice(None, None)
 
-    def xǁTakeEnumerableǁtake__mutmut_3(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake__mutmut_3(self, n: int = 1) -> Enumerable[T]:
         assert isinstance(n, int)
         return self.islice(n)
 
-    def xǁTakeEnumerableǁtake__mutmut_4(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake__mutmut_4(self, n: int = 1) -> Enumerable[T]:
         assert isinstance(n, int)
         return self.islice(None, )
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁtake_while_lossy__mutmut)
-    def take_while_lossy(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def take_while_lossy(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: ControlFlow[T].ok(x) if predicate(x) else ControlFlow.stop()
         )
 
-    def xǁTakeEnumerableǁtake_while_lossy__mutmut_orig(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossy__mutmut_orig(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: ControlFlow[T].ok(x) if predicate(x) else ControlFlow.stop()
         )
 
-    def xǁTakeEnumerableǁtake_while_lossy__mutmut_1(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossy__mutmut_1(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             None
         )
 
-    def xǁTakeEnumerableǁtake_while_lossy__mutmut_2(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossy__mutmut_2(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: None
         )
 
-    def xǁTakeEnumerableǁtake_while_lossy__mutmut_3(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossy__mutmut_3(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: ControlFlow[T].ok(x) if (predicate(x)) and False else ControlFlow.stop()
         )
 
-    def xǁTakeEnumerableǁtake_while_lossy__mutmut_4(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossy__mutmut_4(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: ControlFlow[T].ok(x) if (predicate(x)) or True else ControlFlow.stop()
         )
 
-    def xǁTakeEnumerableǁtake_while_lossy__mutmut_5(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossy__mutmut_5(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: ControlFlow[T].ok(None) if predicate(x) else ControlFlow.stop()
         )
 
-    def xǁTakeEnumerableǁtake_while_lossy__mutmut_6(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossy__mutmut_6(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: ControlFlow[T].ok(x) if predicate(None) else ControlFlow.stop()
         )
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁtake_while__mutmut)
-    def take_while(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def take_while(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.take_while_lossy(predicate)
 
-    def xǁTakeEnumerableǁtake_while__mutmut_orig(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while__mutmut_orig(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.take_while_lossy(predicate)
 
-    def xǁTakeEnumerableǁtake_while__mutmut_1(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while__mutmut_1(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.take_while_lossy(None)
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁtake_while_indexed__mutmut)
     def take_while_indexed(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4638,7 +4630,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_orig(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4647,7 +4639,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_1(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4656,7 +4648,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_2(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(None)
@@ -4665,7 +4657,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_3(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: None)
@@ -4674,7 +4666,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_4(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(None, indexed[0]))
@@ -4683,7 +4675,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_5(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], None))
@@ -4692,7 +4684,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_6(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[0]))
@@ -4701,7 +4693,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_7(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], ))
@@ -4710,7 +4702,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_8(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[2], indexed[0]))
@@ -4719,7 +4711,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_9(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], indexed[1]))
@@ -4728,7 +4720,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_10(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4737,7 +4729,7 @@ class TakeEnumerable[T](
 
     def xǁTakeEnumerableǁtake_while_indexed__mutmut_11(
         self, predicate: Callable[[T, int], bool]
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return (
             self.enumerate()
             .take_while_lossy(lambda indexed: predicate(indexed[1], indexed[0]))
@@ -4745,59 +4737,59 @@ class TakeEnumerable[T](
         )
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁtake_while_inclusive__mutmut)
-    def take_while_inclusive(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def take_while_inclusive(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow[T].ok(x) if predicate(x) else ControlFlow[T].stop_ok(x)
             )
         )
 
-    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_orig(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_orig(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow[T].ok(x) if predicate(x) else ControlFlow[T].stop_ok(x)
             )
         )
 
-    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_1(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_1(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             None
         )
 
-    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_2(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_2(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: None
         )
 
-    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_3(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_3(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow[T].ok(x) if (predicate(x)) and False else ControlFlow[T].stop_ok(x)
             )
         )
 
-    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_4(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_4(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow[T].ok(x) if (predicate(x)) or True else ControlFlow[T].stop_ok(x)
             )
         )
 
-    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_5(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_5(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow[T].ok(None) if predicate(x) else ControlFlow[T].stop_ok(x)
             )
         )
 
-    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_6(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_6(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow[T].ok(x) if predicate(None) else ControlFlow[T].stop_ok(x)
             )
         )
 
-    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_7(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_inclusive__mutmut_7(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.control_flow(
             lambda x: (
                 ControlFlow[T].ok(x) if predicate(x) else ControlFlow[T].stop_ok(None)
@@ -4805,7 +4797,7 @@ class TakeEnumerable[T](
         )
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁtake_while_lossless__mutmut)
-    def take_while_lossless(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def take_while_lossless(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -4817,7 +4809,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_while_lossless__mutmut_orig(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossless__mutmut_orig(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -4829,7 +4821,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_while_lossless__mutmut_1(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossless__mutmut_1(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = None
 
         def inner() -> Iterator[T]:
@@ -4841,7 +4833,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_while_lossless__mutmut_2(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossless__mutmut_2(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -4853,7 +4845,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_while_lossless__mutmut_3(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossless__mutmut_3(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -4865,7 +4857,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_while_lossless__mutmut_4(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossless__mutmut_4(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -4877,7 +4869,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_while_lossless__mutmut_5(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossless__mutmut_5(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -4889,7 +4881,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_while_lossless__mutmut_6(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossless__mutmut_6(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -4901,7 +4893,7 @@ class TakeEnumerable[T](
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁtake_while_lossless__mutmut_7(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁtake_while_lossless__mutmut_7(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         lookahead = self.shallow_copy()
 
         def inner() -> Iterator[T]:
@@ -4914,13 +4906,13 @@ class TakeEnumerable[T](
         return Enumerable(None)
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁpeek_while__mutmut)
-    def peek_while(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def peek_while(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.shallow_copy().take_while_lossy(predicate)
 
-    def xǁTakeEnumerableǁpeek_while__mutmut_orig(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_while__mutmut_orig(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.shallow_copy().take_while_lossy(predicate)
 
-    def xǁTakeEnumerableǁpeek_while__mutmut_1(self, predicate: Callable[[T], bool]) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_while__mutmut_1(self, predicate: Callable[[T], bool]) -> Enumerable[T]:
         return self.shallow_copy().take_while_lossy(None)
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁpeek__mutmut)
@@ -5001,7 +4993,7 @@ class TakeEnumerable[T](
             return Null
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁpeek_n__mutmut)
-    def peek_n(self, n: int) -> "Enumerable[T]":
+    def peek_n(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5009,7 +5001,7 @@ class TakeEnumerable[T](
             .map(lambda x: x[1])
         )
 
-    def xǁTakeEnumerableǁpeek_n__mutmut_orig(self, n: int) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_n__mutmut_orig(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5017,7 +5009,7 @@ class TakeEnumerable[T](
             .map(lambda x: x[1])
         )
 
-    def xǁTakeEnumerableǁpeek_n__mutmut_1(self, n: int) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_n__mutmut_1(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5025,7 +5017,7 @@ class TakeEnumerable[T](
             .map(None)
         )
 
-    def xǁTakeEnumerableǁpeek_n__mutmut_2(self, n: int) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_n__mutmut_2(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5033,7 +5025,7 @@ class TakeEnumerable[T](
             .map(lambda x: x[1])
         )
 
-    def xǁTakeEnumerableǁpeek_n__mutmut_3(self, n: int) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_n__mutmut_3(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5041,7 +5033,7 @@ class TakeEnumerable[T](
             .map(lambda x: x[1])
         )
 
-    def xǁTakeEnumerableǁpeek_n__mutmut_4(self, n: int) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_n__mutmut_4(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5049,7 +5041,7 @@ class TakeEnumerable[T](
             .map(lambda x: x[1])
         )
 
-    def xǁTakeEnumerableǁpeek_n__mutmut_5(self, n: int) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_n__mutmut_5(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5057,7 +5049,7 @@ class TakeEnumerable[T](
             .map(lambda x: x[1])
         )
 
-    def xǁTakeEnumerableǁpeek_n__mutmut_6(self, n: int) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_n__mutmut_6(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5065,7 +5057,7 @@ class TakeEnumerable[T](
             .map(lambda x: None)
         )
 
-    def xǁTakeEnumerableǁpeek_n__mutmut_7(self, n: int) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁpeek_n__mutmut_7(self, n: int) -> Enumerable[T]:
         return (
             self.shallow_copy()
             .enumerate()
@@ -5074,38 +5066,38 @@ class TakeEnumerable[T](
         )
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁskip_last__mutmut)
-    def skip_last(self, n: int = 1) -> "Enumerable[T]":
+    def skip_last(self, n: int = 1) -> Enumerable[T]:
         return self.reverse().skip(n).reverse()
 
-    def xǁTakeEnumerableǁskip_last__mutmut_orig(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_last__mutmut_orig(self, n: int = 1) -> Enumerable[T]:
         return self.reverse().skip(n).reverse()
 
-    def xǁTakeEnumerableǁskip_last__mutmut_1(self, n: int = 2) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_last__mutmut_1(self, n: int = 2) -> Enumerable[T]:
         return self.reverse().skip(n).reverse()
 
-    def xǁTakeEnumerableǁskip_last__mutmut_2(self, n: int = 1) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁskip_last__mutmut_2(self, n: int = 1) -> Enumerable[T]:
         return self.reverse().skip(None).reverse()
 
     @_mutmut_mutated(mutants_xǁTakeEnumerableǁreverse__mutmut)
-    def reverse(self) -> "Enumerable[T]":
+    def reverse(self) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             yield from reversed(self.to_list())
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁreverse__mutmut_orig(self) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁreverse__mutmut_orig(self) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             yield from reversed(self.to_list())
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁreverse__mutmut_1(self) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁreverse__mutmut_1(self) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             yield from reversed(None)
 
         return Enumerable(inner())
 
-    def xǁTakeEnumerableǁreverse__mutmut_2(self) -> "Enumerable[T]":
+    def xǁTakeEnumerableǁreverse__mutmut_2(self) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             yield from reversed(self.to_list())
 
@@ -5538,7 +5530,7 @@ class TakeEnumerableException(Exception):
     @_mutmut_mutated(mutants_xǁTakeEnumerableExceptionǁnot_enough_items__mutmut, is_classmethod = True)
     def not_enough_items(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -5547,7 +5539,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_orig(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -5556,7 +5548,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_1(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             None,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -5565,7 +5557,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_2(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             None,
@@ -5574,7 +5566,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_3(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
         )
@@ -5582,7 +5574,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_4(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             )
@@ -5590,7 +5582,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_5(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if (at_least is not None) and False else "unknown(not provided)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -5599,7 +5591,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_6(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if (at_least is not None) or True else "unknown(not provided)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -5608,7 +5600,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_7(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is None else "unknown(not provided)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -5617,7 +5609,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_8(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "XXunknown(not provided)XX"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -5626,7 +5618,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_9(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "UNKNOWN(NOT PROVIDED)"} items but got only {actual if actual is not None else "unknown(not provided)"} items",
@@ -5635,7 +5627,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_10(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if (actual is not None) and False else "unknown(not provided)"} items",
@@ -5644,7 +5636,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_11(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if (actual is not None) or True else "unknown(not provided)"} items",
@@ -5653,7 +5645,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_12(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if actual is None else "unknown(not provided)"} items",
@@ -5662,7 +5654,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_13(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if actual is not None else "XXunknown(not provided)XX"} items",
@@ -5671,7 +5663,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁnot_enough_items__mutmut_14(
         cls, at_least: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.NotEnoughItems,
             f"Expected at least {at_least if at_least is not None else "unknown(not provided)"} items but got only {actual if actual is not None else "UNKNOWN(NOT PROVIDED)"} items",
@@ -5681,7 +5673,7 @@ class TakeEnumerableException(Exception):
     @_mutmut_mutated(mutants_xǁTakeEnumerableExceptionǁtoo_many_items__mutmut, is_classmethod = True)
     def too_many_items(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
@@ -5690,7 +5682,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_orig(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
@@ -5699,7 +5691,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_1(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             None,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
@@ -5708,7 +5700,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_2(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             None,
@@ -5717,7 +5709,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_3(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
         )
@@ -5725,7 +5717,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_4(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             )
@@ -5733,7 +5725,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_5(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if (at_most is not None) and False else "unknown(not provided)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
@@ -5742,7 +5734,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_6(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if (at_most is not None) or True else "unknown(not provided)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
@@ -5751,7 +5743,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_7(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is None else "unknown(not provided)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
@@ -5760,7 +5752,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_8(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "XXunknown(not provided)XX"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
@@ -5769,7 +5761,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_9(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "UNKNOWN(NOT PROVIDED)"} items but got at least {actual if actual is not None else "unknown(not provided)"} items",
@@ -5778,7 +5770,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_10(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if (actual is not None) and False else "unknown(not provided)"} items",
@@ -5787,7 +5779,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_11(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if (actual is not None) or True else "unknown(not provided)"} items",
@@ -5796,7 +5788,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_12(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if actual is None else "unknown(not provided)"} items",
@@ -5805,7 +5797,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_13(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if actual is not None else "XXunknown(not provided)XX"} items",
@@ -5814,7 +5806,7 @@ class TakeEnumerableException(Exception):
     @classmethod
     def xǁTakeEnumerableExceptionǁtoo_many_items__mutmut_14(
         cls, at_most: int | None = None, actual: int | None = None
-    ) -> "TakeEnumerableException":
+    ) -> TakeEnumerableException:
         return cls(
             TakeEnumerableExceptionCase.TooManyItems,
             f"Expected at most {at_most if at_most is not None else "unknown(not provided)"} items but got at least {actual if actual is not None else "UNKNOWN(NOT PROVIDED)"} items",

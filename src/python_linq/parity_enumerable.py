@@ -7,7 +7,7 @@ from typing import Any, Protocol, cast, overload
 
 from rustshed import Null, Option, Some
 
-lazy from ._sentinels import DROP, FilterMapDrop, MISSING
+lazy from ._sentinels import DROP, MISSING, FilterMapDrop
 lazy from .base_enumerable import BaseEnumerable
 lazy from .enumerable import Enumerable
 
@@ -51,7 +51,7 @@ def _compare(left: Any, right: Any) -> Ordering:
 
 
 class IteratorParityEnumerable[T](BaseEnumerable[T]):
-    def by_ref(self) -> "IteratorParityEnumerable[T]":
+    def by_ref(self) -> IteratorParityEnumerable[T]:
         return self
 
     def next(self) -> Option[T]:
@@ -72,12 +72,12 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         advanced = sum(1 for _ in itertools.islice(self, count))
         return AdvanceByResult(advanced == count, count - advanced)
 
-    def step_by(self, step: int) -> "Enumerable[T]":
+    def step_by(self, step: int) -> Enumerable[T]:
         if step <= 0:
             raise ValueError("step must be greater than zero")
         return Enumerable(itertools.islice(self, 0, None, step))
 
-    def intersperse(self, separator: T) -> "Enumerable[T]":
+    def intersperse(self, separator: T) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             iterator = iter(self)
             first = next(iterator, MISSING)
@@ -90,7 +90,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def intersperse_with(self, separator: Callable[[], T]) -> "Enumerable[T]":
+    def intersperse_with(self, separator: Callable[[], T]) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             iterator = iter(self)
             first = next(iterator, MISSING)
@@ -105,7 +105,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
 
     def map_while[V](
         self, callback: Callable[[T], V | FilterMapDrop]
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             for item in self:
                 result = callback(item)
@@ -122,7 +122,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
                 return Some(result)
         return Null
 
-    def inspect(self, callback: Callable[[T], object]) -> "Enumerable[T]":
+    def inspect(self, callback: Callable[[T], object]) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             for item in self:
                 callback(item)
@@ -130,13 +130,13 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def fuse(self) -> "Enumerable[T]":
+    def fuse(self) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             yield from self
 
         return Enumerable(inner())
 
-    def cycle(self) -> "Enumerable[T]":
+    def cycle(self) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             cache: list[T] = []
             for item in self:
@@ -147,7 +147,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def array_chunks(self, size: int) -> "Enumerable[list[T]]":
+    def array_chunks(self, size: int) -> Enumerable[list[T]]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -163,7 +163,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
 
     def map_windows[V](
         self, size: int, callback: Callable[[Sequence[T]], V]
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         if size <= 0:
             raise ValueError("size must be greater than zero")
 
@@ -187,7 +187,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         return collection
 
     def unzip[A, B](
-        self: "IteratorParityEnumerable[tuple[A, B]]",
+        self: IteratorParityEnumerable[tuple[A, B]],
     ) -> tuple[list[A], list[B]]:
         left: list[A] = []
         right: list[B] = []
@@ -359,7 +359,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         self,
         key: Callable[[T], K],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             seen: list[K] = []
             equal: Callable[[K, K], bool] = (
@@ -377,7 +377,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         self,
         other: Iterable[T],
         comparer: Callable[[T, T], bool] | None = None,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return self._set_operation(
             cast(Iterable[object], other),
             mode="union",
@@ -390,7 +390,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         self,
         other: Iterable[T],
         comparer: Callable[[T, T], bool] | None = None,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return self._set_operation(
             cast(Iterable[object], other),
             mode="except",
@@ -403,7 +403,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         self,
         other: Iterable[T],
         comparer: Callable[[T, T], bool] | None = None,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return self._set_operation(
             cast(Iterable[object], other),
             mode="intersect",
@@ -417,7 +417,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         other: Iterable[T],
         key: Callable[[T], K],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return self._set_operation(
             cast(Iterable[object], other),
             mode="union",
@@ -431,7 +431,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         other: Iterable[K],
         key: Callable[[T], K],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return self._set_operation(
             cast(Iterable[object], other),
             mode="except_by",
@@ -445,7 +445,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         other: Iterable[K],
         key: Callable[[T], K],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return self._set_operation(
             cast(Iterable[object], other),
             mode="intersect_by",
@@ -462,7 +462,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         left_key: Callable[[T], object],
         right_key: Callable[[object], object],
         comparer: Callable[[object, object], bool] | None = None,
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             equal: Callable[[object, object], bool] = (
                 comparer if comparer is not None else lambda left, right: left == right
@@ -498,7 +498,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         self,
         key: Callable[[T], K],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[K, int]]":
+    ) -> Enumerable[tuple[K, int]]:
         def inner() -> Iterator[tuple[K, int]]:
             groups: list[tuple[K, int]] = []
             for item in self:
@@ -524,7 +524,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         seed: A,
         aggregator: Callable[[A, T], A],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[K, A]]":
+    ) -> Enumerable[tuple[K, A]]:
         def inner() -> Iterator[tuple[K, A]]:
             groups: list[tuple[K, A]] = []
             for item in self:
@@ -550,7 +550,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         seed_selector: Callable[[K], A],
         aggregator: Callable[[A, T], A],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[K, A]]":
+    ) -> Enumerable[tuple[K, A]]:
         def inner() -> Iterator[tuple[K, A]]:
             groups: list[tuple[K, A]] = []
             for item in self:
@@ -570,30 +570,30 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def order(self, *, reverse: bool = False) -> "Enumerable[T]":
+    def order(self, *, reverse: bool = False) -> Enumerable[T]:
         return cast("Enumerable[T]", self).order_by(reverse=reverse)
 
-    def order_descending(self) -> "Enumerable[T]":
+    def order_descending(self) -> Enumerable[T]:
         return cast("Enumerable[T]", self).order_by(reverse=True)
 
     def order_by_descending[K](
         self, key: Callable[[T], K] | None = None
-    ) -> "Enumerable[T]":
+    ) -> Enumerable[T]:
         return cast("Enumerable[T]", self).order_by(key=key, reverse=True)
 
-    def then_by[K](self, key: Callable[[T], K]) -> "Enumerable[T]":
+    def then_by[K](self, key: Callable[[T], K]) -> Enumerable[T]:
         return self._then_by(key, reverse=False)
 
-    def then_by_descending[K](self, key: Callable[[T], K]) -> "Enumerable[T]":
+    def then_by_descending[K](self, key: Callable[[T], K]) -> Enumerable[T]:
         return self._then_by(key, reverse=True)
 
-    def _then_by(self, key: Callable[[T], Any], *, reverse: bool) -> "Enumerable[T]":
+    def _then_by(self, key: Callable[[T], Any], *, reverse: bool) -> Enumerable[T]:
         if not hasattr(self, "_ordering_keys"):
             raise TypeError("then_by requires a sequence produced by order_by")
-        source = cast(Iterable[T], getattr(self, "_ordered_source"))
+        source = cast(Iterable[T], self._ordered_source)
         existing_keys = cast(
             tuple[tuple[Callable[[T], Any], bool], ...],
-            getattr(self, "_ordering_keys"),
+            self._ordering_keys,
         )
         ordering_keys = existing_keys + ((key, reverse),)
 
@@ -604,11 +604,11 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
             yield from items
 
         result = Enumerable(inner())
-        setattr(result, "_ordered_source", source)
-        setattr(result, "_ordering_keys", ordering_keys)
+        result._ordered_source = source
+        result._ordering_keys = ordering_keys
         return result
 
-    def shuffle(self) -> "Enumerable[T]":
+    def shuffle(self) -> Enumerable[T]:
         def inner() -> Iterator[T]:
             items = list(self)
             shuffle(items)
@@ -616,7 +616,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
 
         return Enumerable(inner())
 
-    def of_type[U](self, target_type: type[U]) -> "Enumerable[U]":
+    def of_type[U](self, target_type: type[U]) -> Enumerable[U]:
         return (
             cast("Enumerable[T]", self)
             .where(lambda item: isinstance(item, target_type))
@@ -702,7 +702,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         inner_key: Callable[[U], K],
         result_selector: Callable[[T, U], V],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             equal: Callable[[K, K], bool] = (
                 comparer if comparer is not None else lambda left, right: left == right
@@ -723,7 +723,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         inner_key: Callable[[U], K],
         result_selector: Callable[[T, list[U]], V],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[V]":
+    ) -> Enumerable[V]:
         def inner() -> Iterator[V]:
             equal: Callable[[K, K], bool] = (
                 comparer if comparer is not None else lambda left, right: left == right
@@ -746,7 +746,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         outer_key: Callable[[T], K],
         inner_key: Callable[[U], K],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[T, Option[U]]]":
+    ) -> Enumerable[tuple[T, Option[U]]]:
         def inner() -> Iterator[tuple[T, Option[U]]]:
             equal: Callable[[K, K], bool] = (
                 comparer if comparer is not None else lambda left, right: left == right
@@ -773,7 +773,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         outer_key: Callable[[T], K],
         inner_key: Callable[[U], K],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[Option[T], U]]":
+    ) -> Enumerable[tuple[Option[T], U]]:
         def inner() -> Iterator[tuple[Option[T], U]]:
             equal: Callable[[K, K], bool] = (
                 comparer if comparer is not None else lambda left, right: left == right
@@ -800,7 +800,7 @@ class IteratorParityEnumerable[T](BaseEnumerable[T]):
         outer_key: Callable[[T], K],
         inner_key: Callable[[U], K],
         comparer: Callable[[K, K], bool] | None = None,
-    ) -> "Enumerable[tuple[Option[T], Option[U]]]":
+    ) -> Enumerable[tuple[Option[T], Option[U]]]:
         def inner() -> Iterator[tuple[Option[T], Option[U]]]:
             equal: Callable[[K, K], bool] = (
                 comparer if comparer is not None else lambda left, right: left == right

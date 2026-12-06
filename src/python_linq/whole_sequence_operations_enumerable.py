@@ -1,14 +1,15 @@
 import itertools
-from typing import Callable, Iterable, cast, overload
+from collections.abc import Callable, Iterable
+from typing import cast, overload
 
-lazy from .select_enumerable import SelectEnumerable
 lazy from .enumerable import Enumerable
+lazy from .select_enumerable import SelectEnumerable
 
 
 class WholeSequenceOperationsEnumerable[T](SelectEnumerable[T]):
     def zip[TOther](
         self, other: Iterable[TOther], strict: bool = False
-    ) -> "Enumerable[tuple[T, TOther]]":
+    ) -> Enumerable[tuple[T, TOther]]:
         return Enumerable(zip(self, other, strict=strict))
 
     def all(self, predicate: Callable[[T], bool]) -> bool:

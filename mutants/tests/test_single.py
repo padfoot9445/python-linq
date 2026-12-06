@@ -1,6 +1,8 @@
 import itertools
-from python_linq import *
+
 import pytest
+
+from python_linq import *
 
 
 class TestSingle:
